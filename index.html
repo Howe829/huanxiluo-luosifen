@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欢喜螺 HUANXILUO · 柳州古法螺蛳粉</title>
+  <meta name="description" content="欢喜螺 HUANXILUO：源自广西柳州的东方鲜辣美学，以鲜红辣油、脆嫩空心菜、起泡黄金腐竹、百日发酵酸笋与洁白直条米粉，一镜到底呈现国际极简风味大片。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Hidden SVG Sprite for 欢喜螺 HUANXILUO Circular Vermilion Emblem -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="hxl-emblem" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="31" fill="#D91E24"/>
+        <!-- Subtle inner seal ring -->
+        <circle cx="32" cy="32" r="25.5" fill="none" stroke="#FAFAFA" stroke-width="1.15" opacity="0.42"/>
+        <!-- Geometric Neo-Oriental River-Snail Spiral Emblem -->
+        <path d="M47 33.5A15.5 15.5 0 1 1 31.5 18a12.5 12.5 0 0 1 12.5 12.5 9.8 9.8 0 0 1-9.8 9.8 7.2 7.2 0 0 1-7.2-7.2 4.8 4.8 0 0 1 4.8-4.8 2.8 2.8 0 0 1 2.8 2.8" fill="none" stroke="#FAFAFA" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Center snail core & minimalist rising aroma peak -->
+        <circle cx="31.8" cy="33.1" r="2.1" fill="#FAFAFA"/>
+        <path d="M23 18.8c2.6-3.2 6.1-4.8 10.2-4.8 5.2 0 9.6 2.6 12.2 6.8" fill="none" stroke="#FAFAFA" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <ellipse cx="12" cy="12" rx="4.4" ry="9.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <line x1="2.8" y1="9" x2="21.2" y2="9" stroke="currentColor" stroke-width="1.25"/>
+        <line x1="2.8" y1="15" x2="21.2" y2="15" stroke="currentColor" stroke-width="1.25"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- CHAGEE-style Crisp Gallery-White International Top Navigation Bar -->
+  <header id="site-header" class="site-header">
+    <button id="brand-top-btn" class="brand-lockup" type="button" aria-label="欢喜螺 HUANXILUO 返回顶部">
+      <svg class="brand-emblem" aria-hidden="true"><use href="#hxl-emblem"/></svg>
+      <span class="brand-wordmark">HUANXILUO</span>
+      <span class="brand-cn" data-i18n="brandCn">欢喜螺</span>
+    </button>
+
+    <nav class="primary-nav" aria-label="主导航">
+      <button class="nav-link" type="button" data-jump-act="0" data-i18n="navAbout">ABOUT US</button>
+      <button class="nav-link" type="button" data-open-dialog="menu-dialog" data-i18n="navMenu">MENU</button>
+      <button class="nav-link" type="button" data-open-dialog="stores-dialog" data-i18n="navFind">FIND US</button>
+      <button class="nav-link" type="button" data-jump-act="3" data-i18n="navCraft">OUR CRAFT</button>
+      <button class="nav-link" type="button" data-open-dialog="craft-dialog" data-i18n="navHeritage">HERITAGE</button>
+      <button class="nav-link" type="button" data-open-dialog="tasting-dialog" data-i18n="navOrder">RESERVE</button>
+    </nav>
+
+    <div class="header-right">
+      <button id="lang-toggle-btn" class="lang-btn" type="button" aria-label="切换中英文语言">
+        <svg class="lang-globe" aria-hidden="true"><use href="#icon-globe"/></svg>
+        <span id="lang-label">中文</span>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Minimalist White Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <button class="drawer-link" type="button" data-jump-act="0" data-i18n="navAbout">ABOUT US</button>
+      <button class="drawer-link" type="button" data-open-dialog="menu-dialog" data-i18n="navMenu">MENU</button>
+      <button class="drawer-link" type="button" data-open-dialog="stores-dialog" data-i18n="navFind">FIND US</button>
+      <button class="drawer-link" type="button" data-jump-act="3" data-i18n="navCraft">OUR CRAFT</button>
+      <button class="drawer-link" type="button" data-open-dialog="craft-dialog" data-i18n="navHeritage">HERITAGE</button>
+      <button class="drawer-link drawer-link-accent" type="button" data-open-dialog="tasting-dialog" data-i18n="navOrder">RESERVE</button>
+    </div>
+  </div>
+
+  <!-- Minimalist Loader -->
+  <div id="stage-loader" class="stage-loader" aria-live="polite">
+    <svg class="loader-emblem" aria-hidden="true"><use href="#hxl-emblem"/></svg>
+    <div class="loader-wordmark">HUANXILUO</div>
+    <div class="loader-bar-track" aria-hidden="true">
+      <div id="loader-bar-fill" class="loader-bar-fill"></div>
+    </div>
+    <p id="loader-label" class="loader-label">LOADING FILM</p>
+  </div>
+
+  <main id="scroll-track" class="scroll-track">
+    <div class="viewport-stage">
+      <canvas id="cinema-canvas" class="cinema-canvas" aria-label="欢喜螺 HUANXILUO 柳州古法螺蛳粉一镜到底美食视觉大片"></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <div class="mobile-top-scrim" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <!-- CHAGEE-style Left / Right Minimalist Edge Chevrons (Act Stepping) -->
+      <button id="prev-act-btn" class="edge-chevron edge-chevron-left" type="button" aria-label="上一幕">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="next-act-btn" class="edge-chevron edge-chevron-right" type="button" aria-label="下一幕">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Beat 0: CHAGEE-style Monumental Brand Lockup Hero -->
+      <section id="beat-cover" class="beat-layer beat-cover" aria-label="欢喜螺 HUANXILUO 开篇">
+        <div class="cover-inner">
+          <div class="hero-brand-row">
+            <svg class="hero-emblem" aria-hidden="true"><use href="#hxl-emblem"/></svg>
+            <h1 class="cover-wordmark">HUANXILUO</h1>
+          </div>
+          <p class="cover-subtitle" data-i18n="coverSub">欢喜螺 · 柳州古法螺蛳粉</p>
+        </div>
+      </section>
+
+      <!-- Beat 1: Six Signature Ingredients -->
+      <section id="beat-toppings" class="beat-layer beat-center-top" aria-hidden="true">
+        <div class="center-top-copy">
+          <h2 class="center-top-heading" data-i18n-html="b1Title">
+            <span class="hl-line">六味灵魂配料</span>
+            <span class="hl-line">脆嫩韧香各呈锋芒</span>
+          </h2>
+          <div class="topping-ribbon" aria-label="六味核心配料">
+            <span class="topping-chip" data-i18n="chip1">起泡黄金腐竹</span>
+            <span class="topping-chip" data-i18n="chip2">百日发酵酸笋</span>
+            <span class="topping-chip" data-i18n="chip3">墨亮黑木耳</span>
+            <span class="topping-chip" data-i18n="chip4">红衣酥花生</span>
+            <span class="topping-chip" data-i18n="chip5">老坛酸豆角</span>
+            <span class="topping-chip chip-accent" data-i18n="chip6">鲜红头道辣油</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beat 2: Rice Noodles & Snail Broth Fluid Simulation -->
+      <section id="beat-broth" class="beat-layer beat-editorial beat-left" aria-hidden="true">
+        <div class="beat-copy">
+          <h2 class="beat-heading" data-i18n-html="b2Title">
+            <span class="hl-line">洁白直条米粉</span>
+            <span class="hl-line">八小时石螺原汤倾泻</span>
+          </h2>
+          <p class="beat-body" data-i18n="b2Body">陈年籼米直条粉柔体落入素白瓷碗，柳江石螺与猪筒骨文火熬煮原汤自高处冲激，汤花四溅、热气翻涌。</p>
+        </div>
+      </section>
+
+      <!-- Beat 3: Exploded Zero-Gravity Spatial Deconstruction -->
+      <section id="beat-exploded" class="beat-layer beat-editorial beat-right" aria-hidden="true">
+        <div class="beat-copy beat-copy-compact">
+          <h2 class="beat-heading" data-i18n-html="b3Title">
+            <span class="hl-line">凌空悬浮解构</span>
+            <span class="hl-line">每一味独立成景</span>
+          </h2>
+          <p class="beat-body" data-i18n="b3Body">酥脆黄金腐竹、脆嫩空心菜、墨亮黑木耳与带壳石螺在零重力空间层叠绽放，定格东方食材层次美学。</p>
+        </div>
+      </section>
+
+      <!-- Beat 4: Reassembly & Vermilion Chili Oil Diffusion -->
+      <section id="beat-chili" class="beat-layer beat-editorial beat-left" aria-hidden="true">
+        <div class="beat-copy beat-copy-compact">
+          <h2 class="beat-heading" data-i18n-html="b4Title">
+            <span class="hl-line">鲜红辣油扩散</span>
+            <span class="hl-line">红绿金白撞色成宴</span>
+          </h2>
+          <p class="beat-body" data-i18n="b4Body">悬浮配料按序坠碗重组，滚烫鲜红辣油凌空倾注，瞬间染亮洁白米粉，酸辣鲜香在热汤间迸发。</p>
+        </div>
+      </section>
+
+      <!-- Beat 5: Ebony Chopstick Lift -->
+      <section id="beat-lift" class="beat-layer beat-editorial beat-left" aria-hidden="true">
+        <div class="beat-copy">
+          <h2 class="beat-heading" data-i18n-html="b5Title">
+            <span class="hl-line">乌木筷高挑拉丝</span>
+            <span class="hl-line">酸辣鲜爽烫一气呵成</span>
+          </h2>
+          <p class="beat-body" data-i18n="b5Body">晶莹米粉挂满透亮红油顺势提起，滚烫白雾逆光升腾，入口爽滑弹韧，发酵酸笋直击味蕾。</p>
+        </div>
+      </section>
+
+      <!-- Beat 6: International Flagship Finale -->
+      <section id="beat-finale" class="beat-layer beat-finale" aria-hidden="true">
+        <div class="finale-copy">
+          <h2 class="finale-heading" data-i18n-html="b6Title">
+            <span class="hl-line">东方鲜辣 · 走向世界</span>
+            <span class="hl-line">欢喜螺柳州螺蛳粉</span>
+          </h2>
+          <p class="finale-body" data-i18n="b6Body">从八小时石螺原汤到百日老坛酸笋，以现代国际餐饮标准重塑一碗地道柳州风味。</p>
+          <div class="finale-actions">
+            <button class="btn-flagship btn-vermilion" type="button" data-open-dialog="tasting-dialog" data-i18n="ctaReserve">预约鲜煮品鉴</button>
+            <button class="btn-flagship btn-outline" type="button" data-open-dialog="menu-dialog" data-i18n="ctaMenu">探索招牌菜单</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAGEE-style Bottom-Center Circular Thin-Outline Media Controls -->
+      <div class="cinema-controls" aria-label="影像播放控制">
+        <button id="play-toggle-btn" class="circle-ctrl-btn" type="button" aria-label="自动播放或暂停影像" title="自动播放 / 暂停">
+          <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="9.5 6.8 17.5 12 9.5 17.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><line x1="9" y1="6.5" x2="9" y2="17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="15" y1="6.5" x2="15" y2="17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button id="restart-btn" class="circle-ctrl-btn" type="button" aria-label="回到开篇重新观看" title="回到开篇">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 12a6.2 6.2 0 1 1-1.8-4.4" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><polyline points="17.8 4.4 17.8 8.3 13.9 8.3" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="progress-rail" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimalist International White Dialog 1: Signature Menu -->
+  <dialog id="menu-dialog" class="chagee-dialog" aria-labelledby="menu-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-brand-tag">HUANXILUO · SIGNATURE MENU</p>
+          <h2 id="menu-title" class="dialog-title" data-i18n="menuTitle">欢喜螺 · 招牌菜单</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭菜单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-en">NO.01 ORIGINAL</span>
+            <span class="menu-badge">SIGNATURE</span>
+          </div>
+          <h3 class="menu-name" data-i18n="m1Name">欢喜原汤石螺粉</h3>
+          <p class="menu-desc" data-i18n="m1Desc">八小时柳江石螺猪骨原汤，配起泡黄金腐竹、百日发酵酸笋、脆嫩空心菜与头道鲜红辣油。</p>
+        </article>
+        <article class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-en">NO.02 DRY MIXED</span>
+            <span class="menu-badge">POPULAR</span>
+          </div>
+          <h3 class="menu-name" data-i18n="m2Name">欢喜浓酱干捞螺蛳粉</h3>
+          <p class="menu-desc" data-i18n="m2Desc">浓缩石螺卤汁紧密挂裹直条米粉，双倍酥脆腐竹与现炸红衣花生，香辣浓烈、干爽过瘾。</p>
+        </article>
+        <article class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-en">NO.03 CRISPY EGG</span>
+            <span class="menu-badge">CHEF PICK</span>
+          </div>
+          <h3 class="menu-name" data-i18n="m3Name">蜂窝炸蛋满贯螺蛳粉</h3>
+          <p class="menu-desc" data-i18n="m3Desc">现炸金黄蓬松虎皮炸蛋吸饱滚烫红油原汤，叠加柳江鲜石螺肉与双倍脆嫩空心菜。</p>
+        </article>
+        <article class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-en">NO.04 PAIRING</span>
+            <span class="menu-badge">REFRESH</span>
+          </div>
+          <h3 class="menu-name" data-i18n="m4Name">冰镇桂花酸梅饮</h3>
+          <p class="menu-desc" data-i18n="m4Desc">广西金桂与乌梅慢火轻熬冰镇，酸甜清冽解辣，与滚烫红油螺蛳粉交织冰火层次。</p>
+        </article>
+      </div>
+
+      <div class="dialog-foot">
+        <button class="btn-flagship btn-vermilion-solid" type="button" data-switch-dialog="tasting-dialog" data-i18n="ctaReserve">预约鲜煮品鉴</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Minimalist International White Dialog 2: Global Flagships -->
+  <dialog id="stores-dialog" class="chagee-dialog" aria-labelledby="stores-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-brand-tag">HUANXILUO · GLOBAL FLAGSHIPS</p>
+          <h2 id="stores-title" class="dialog-title" data-i18n="storesTitle">全球旗舰店与品鉴空间</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭门店列表">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+
+      <div class="store-list">
+        <div class="store-row">
+          <div class="store-city">LIUZHOU · 柳州总店</div>
+          <div class="store-detail" data-i18n="s1">广西柳州窑埠古镇滨江旗舰馆 · 每日现熬石螺头汤</div>
+        </div>
+        <div class="store-row">
+          <div class="store-city">SHANGHAI · 上海</div>
+          <div class="store-detail" data-i18n="s2">静安区南京西路东方风味概念店 · 现煮吧台体验</div>
+        </div>
+        <div class="store-row">
+          <div class="store-city">SINGAPORE · 新加坡</div>
+          <div class="store-detail" data-i18n="s3">Orchard Road International Flagship · Daily Fresh Broth</div>
+        </div>
+        <div class="store-row">
+          <div class="store-city">LONDON · 伦敦</div>
+          <div class="store-detail" data-i18n="s4">Soho Modern Guangxi Noodle Bar · Coming Season</div>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button class="btn-flagship btn-vermilion-solid" type="button" data-switch-dialog="tasting-dialog" data-i18n="ctaReserve">预约鲜煮品鉴</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Minimalist International White Dialog 3: Heritage & Craft -->
+  <dialog id="craft-dialog" class="chagee-dialog" aria-labelledby="craft-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-brand-tag">HUANXILUO · FIVE-FLAVOR HERITAGE</p>
+          <h2 id="craft-title" class="dialog-title" data-i18n="craftTitle">五味风物志 · 酸辣鲜爽烫</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭风物志">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card">
+          <p class="spec-metric">8h</p>
+          <h3 class="spec-name" data-i18n="sp1Name">柳江石螺筒骨吊汤</h3>
+          <p class="spec-desc" data-i18n="sp1Desc">鲜活柳江石螺炒香后配猪筒骨、紫苏、沙姜与八角慢熬八小时，汤色金黄醇鲜。</p>
+        </article>
+        <article class="spec-card">
+          <p class="spec-metric">180d</p>
+          <h3 class="spec-name" data-i18n="sp2Name">陶坛发酵头茬酸笋</h3>
+          <p class="spec-desc" data-i18n="sp2Desc">广西大头甜笋山泉水入陶坛自然发酵百余日，脆嫩酸爽，成就灵魂辨识度。</p>
+        </article>
+        <article class="spec-card">
+          <p class="spec-metric">145°C</p>
+          <h3 class="spec-name" data-i18n="sp3Name">现炸起泡黄金腐竹</h3>
+          <p class="spec-desc" data-i18n="sp3Desc">头层鲜豆皮急火油炸至蓬松起泡，半浸鲜红滚汤后外柔内韧、一口爆汁。</p>
+        </article>
+        <article class="spec-card">
+          <p class="spec-metric">12</p>
+          <h3 class="spec-name" data-i18n="sp4Name">山野香辛鲜红辣油</h3>
+          <p class="spec-desc" data-i18n="sp4Desc">天等指天椒配十二味山野草果香叶分段激香，色泽亮红透亮，香辣不燥。</p>
+        </article>
+      </div>
+
+      <div class="dialog-foot">
+        <button class="btn-flagship btn-vermilion-solid" type="button" data-switch-dialog="tasting-dialog" data-i18n="ctaReserve">预约鲜煮品鉴</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Minimalist International White Dialog 4: Reserve Tasting -->
+  <dialog id="tasting-dialog" class="chagee-dialog" aria-labelledby="tasting-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-brand-tag">HUANXILUO · TASTING RESERVATION</p>
+          <h2 id="tasting-title" class="dialog-title" data-i18n="resTitle">预约鲜煮品鉴 / 定制礼匣</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭预约窗口">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+
+      <form id="tasting-form" class="tasting-form" novalidate>
+        <div class="form-row">
+          <label class="field-label" for="guest-name" data-i18n="fName">您的称呼 / NAME</label>
+          <input id="guest-name" name="name" class="field-input" type="text" required placeholder="请输入您的姓氏或全名" autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="guest-contact" data-i18n="fContact">联络方式 / CONTACT</label>
+          <input id="guest-contact" name="contact" class="field-input" type="text" required placeholder="手机号码或电子邮箱">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="spice-level" data-i18n="fSpice">鲜红辣油档位 / SPICE</label>
+            <select id="spice-level" name="spice" class="field-input">
+              <option value="柳州本味中辣">柳州本味 · 亮红中辣</option>
+              <option value="温柔微辣红油">温柔微辣 · 轻泼红油</option>
+              <option value="双倍天等特辣">重磅特辣 · 双倍红油</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="bamboo-level" data-i18n="fBamboo">发酵酸笋偏好 / BAMBOO</label>
+            <select id="bamboo-level" name="bamboo" class="field-input">
+              <option value="灵魂双倍酸笋">灵魂双倍 · 老坛脆酸笋</option>
+              <option value="经典标准酸笋">经典平衡 · 标准酸笋</option>
+              <option value="清香轻度酸笋">初次尝鲜 · 轻香少笋</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="extra-topping" data-i18n="fExtra">加料搭配 / ADD-ONS</label>
+          <select id="extra-topping" name="extra" class="field-input">
+            <option value="加量起泡黄金炸腐竹 + 脆嫩空心菜">加量起泡黄金炸腐竹 + 脆嫩空心菜</option>
+            <option value="柳江鲜石螺肉 + 冰镇桂花酸梅饮">柳江鲜石螺肉 + 冰镇桂花酸梅饮</option>
+            <option value="蜂窝虎皮炸蛋 + 现炸红衣花生">蜂窝虎皮炸蛋 + 现炸红衣花生</option>
+          </select>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-foot">
+          <button class="btn-flagship btn-vermilion-solid" type="submit" data-i18n="fSubmit">确认品鉴预约</button>
+        </div>
+      </form>
+
+      <div id="tasting-receipt" class="tasting-receipt" hidden>
+        <p class="receipt-badge">RESERVATION CONFIRMED</p>
+        <p id="receipt-code" class="receipt-code">HXL-2026-0188</p>
+        <p id="receipt-summary" class="receipt-summary"></p>
+        <div class="dialog-foot">
+          <button class="btn-flagship btn-dark-outline" type="button" data-close-dialog data-i18n="fBack">返回影像展厅</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "fps": 24,
+  "width": 1600,
+  "height": 900,
+  "count": 619,
+  "pattern": "assets/frames/f_{index}.webp",
+  "pad": 4,
+  "totalBytes": 69776090,
+  "keyframes": {
+    "k1_dry": 0,
+    "k2_toppings": 95,
+    "k3_broth_noodles": 238,
+    "k4_exploded": 333,
+    "k5_chili_bowl": 428,
+    "k6_chopstick_lift": 523,
+    "k7_banquet": 618
+  }
+}
